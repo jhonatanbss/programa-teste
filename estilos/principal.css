@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* ── Variáveis ── */
+:root {
+  --escuro:   #1a2a4a;
+  --primario: #1a4fa0;
+  --borda:    #c0c8d8;
+  --fundo:    #f4f6f9;
+  --branco:   #ffffff;
+  --resultado-fundo: #e8ecf4;
+  --raio:     8px;
+  --raio-botao: 50px;
+}
+
+/* ── Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Página ── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--fundo);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Cartão central ── */
+.cartao {
+  background: var(--branco);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(26, 42, 74, 0.10);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ── Título ── */
+.cartao h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--escuro);
+  margin-bottom: 6px;
+}
+
+.cartao p.subtitulo {
+  font-size: 14px;
+  color: #7a8aaa;
+  margin-bottom: 28px;
+}
+
+/* ── Grupo de campo ── */
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.grupo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--escuro);
+}
+
+.grupo input {
+  padding: 11px 14px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--escuro);
+  background: var(--branco);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.grupo input:focus {
+  border-color: var(--primario);
+}
+
+/* ── Botão ── */
+.botao-somar {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: var(--primario);
+  color: var(--branco);
+  border: none;
+  border-radius: var(--raio-botao);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.botao-somar:hover {
+  background: #163f80;
+}
+
+.botao-somar:active {
+  transform: scale(0.98);
+}
+
+/* ── Resultado ── */
+.resultado {
+  margin-top: 20px;
+  background: var(--resultado-fundo);
+  border-radius: var(--raio);
+  padding: 14px;
+  text-align: center;
+  display: none;
+}
+
+.resultado .label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a8aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.resultado .valor {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--escuro);
+}
+
+.resultado.visivel {
+  display: block;
+}

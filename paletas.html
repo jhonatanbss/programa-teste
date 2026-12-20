@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;500;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --corp-escuro:   #1a2a4a;
+      --corp-primario: #1a4fa0;
+      --corp-borda:    #c0c8d8;
+      --corp-fundo:    #f4f6f9;
+      --corp-branco:   #ffffff;
+      --corp-texto:    #1a2a4a;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: var(--corp-fundo);
+      color: var(--corp-texto);
+    }
+
+    /* ───── NAVEGAÇÃO POR ETAPAS ───── */
+    nav {
+      background: var(--corp-escuro);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .etapa-btn {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.5);
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .etapa-btn.ativa {
+      background: var(--corp-primario);
+      border-color: var(--corp-primario);
+      color: #fff;
+    }
+
+    .etapa-btn.concluida {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.75);
+    }
+
+    .seta { color: rgba(255,255,255,0.3); font-size: 12px; }
+
+    /* ───── SEÇÕES ───── */
+    .secao { display: none; padding: 48px 40px; max-width: 1100px; margin: 0 auto; }
+    .secao.ativa { display: block; }
+
+    .secao > h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--corp-escuro);
+    }
+
+    .secao > p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 36px;
+    }
+
+    /* ───── GRADE DE CARTÕES ───── */
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .grade-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .cartao {
+      background: var(--corp-branco);
+      border: 2px solid var(--corp-borda);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cartao:hover { border-color: var(--corp-primario); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,79,160,0.15); }
+    .cartao.selecionado { border-color: var(--corp-primario); box-shadow: 0 0 0 4px rgba(26,79,160,0.15); }
+
+    .cartao-cabecalho { padding: 20px 24px 16px; }
+    .cartao-cabecalho h3 { font-size: 16px; margin-bottom: 4px; color: var(--corp-escuro); }
+    .cartao-cabecalho p  { font-size: 13px; color: #888; }
+
+    .cartao-corpo { padding: 20px 24px 24px; }
+
+    /* badge de selecionado */
+    .badge-selecionado {
+      display: none;
+      background: var(--corp-primario);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+    .cartao.selecionado .badge-selecionado { display: inline-block; }
+
+    /* ───── ETAPA 1 — PALETA (somente corporativo) ───── */
+    .faixa-cores { display: flex; height: 50px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+    .faixa-cores div { flex: 1; }
+
+    .preview-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-mini input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .preview-mini button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: default;
+    }
+
+    .preview-mini .res {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* corporativo */
+    .prev-corp input    { background:#fff; color:#1a2a4a; border:1px solid #c0c8d8; }
+    .prev-corp button   { background:#1a4fa0; color:#fff; }
+    .prev-corp .res     { background:#e8ecf4; color:#1a2a4a; }
+
+    /* ───── ETAPA 2 — TIPOGRAFIA ───── */
+    .amostra-fonte {
+      padding: 20px 0;
+    }
+
+    .amostra-fonte .titulo-fonte {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--corp-escuro);
+      margin-bottom: 4px;
+    }
+
+    .amostra-fonte .subtitulo-fonte {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .amostra-fonte .corpo-fonte {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    .inter     { font-family: 'Inter', sans-serif; }
+    .roboto    { font-family: 'Roboto', sans-serif; }
+    .merri     { font-family: 'Merriweather', serif; }
+    .poppins   { font-family: 'Poppins', sans-serif; }
+
+    /* ───── ETAPA 3 — BOTÕES ───── */
+    .grupo-botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .grupo-botoes button {
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: default;
+      width: 100%;
+    }
+
+    /* Estilo Cheio */
+    .btn-cheio        { background: var(--corp-primario); color: #fff; border: none; border-radius: 8px; }
+    /* Estilo Contorno */
+    .btn-contorno     { background: transparent; color: var(--corp-primario); border: 2px solid var(--corp-primario); border-radius: 8px; }
+    /* Estilo Suave */
+    .btn-suave        { background: #e8ecf4; color: var(--corp-primario); border: none; border-radius: 8px; }
+    /* Estilo Pílula */
+    .btn-pilula-cheio    { background: var(--corp-primario); color: #fff; border: none; border-radius: 50px; }
+    .btn-pilula-contorno { background: transparent; color: var(--corp-primario); border: 2px solid var(--corp-primario); border-radius: 50px; }
+
+    /* ───── ETAPA 4 — INPUTS ───── */
+    .grupo-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .grupo-inputs input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .inp-padrao     { background:#fff; color:#1a2a4a; border:2px solid #c0c8d8; border-radius:8px; }
+    .inp-flutuante  { background:#f4f6f9; color:#1a2a4a; border:none; border-bottom:2px solid #1a4fa0; border-radius:0; }
+    .inp-preenchido { background:#e8ecf4; color:#1a2a4a; border:2px solid transparent; border-radius:8px; }
+    .inp-sombra     { background:#fff; color:#1a2a4a; border:none; border-radius:8px; box-shadow: 0 2px 10px rgba(26,79,160,0.15); }
+
+    /* ───── ETAPA 5 — CANTOS ───── */
+    .prev-canto {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prev-canto input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+      background:#fff;
+      color:#1a2a4a;
+      border:2px solid #c0c8d8;
+      outline:none;
+    }
+
+    .prev-canto button {
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--corp-primario);
+      color: #fff;
+      border: none;
+      cursor: default;
+      width: 100%;
+    }
+
+    .prev-canto .res {
+      padding: 10px 14px;
+      font-size: 14px;
+      background: #e8ecf4;
+      color: #1a2a4a;
+      text-align: center;
+    }
+
+    .canto-0   { border-radius: 0px; }
+    .canto-4   { border-radius: 4px; }
+    .canto-8   { border-radius: 8px; }
+    .canto-16  { border-radius: 16px; }
+
+    /* ───── BOTÃO PRÓXIMO ───── */
+    .rodape-etapa {
+      margin-top: 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-nav.primario  { background: var(--corp-primario); color: #fff; }
+    .btn-nav.primario:hover { background: #163f80; }
+    .btn-nav.secundario { background: #e8ecf4; color: var(--corp-escuro); }
+    .btn-nav.secundario:hover { background: #d0d8e8; }
+
+    /* ───── RESUMO FINAL ───── */
+    .resumo {
+      background: var(--corp-branco);
+      border: 2px solid var(--corp-borda);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .resumo h3 { font-size: 16px; color: var(--corp-escuro); margin-bottom: 16px; border-bottom: 1px solid var(--corp-borda); padding-bottom: 10px; }
+
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .resumo-linha span:first-child { color: #888; }
+    .resumo-linha span:last-child  { font-weight: 600; color: var(--corp-escuro); }
+
+    .preview-final {
+      margin-top: 32px;
+      background: var(--corp-fundo);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+    }
+
+    .preview-final h4 { font-size: 13px; color: #888; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <button class="etapa-btn ativa" onclick="irPara(1)">1. Cores</button>
+    <span class="seta">›</span>
+    <button class="etapa-btn" onclick="irPara(2)">2. Tipografia</button>
+    <span class="seta">›</span>
+    <button class="etapa-btn" onclick="irPara(3)">3. Botões</button>
+    <span class="seta">›</span>
+    <button class="etapa-btn" onclick="irPara(4)">4. Inputs</button>
+    <span class="seta">›</span>
+    <button class="etapa-btn" onclick="irPara(5)">5. Cantos</button>
+    <span class="seta">›</span>
+    <button class="etapa-btn" onclick="irPara(6)">6. Resumo</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 1 — CORES
+  ══════════════════════════════════════ -->
+  <div class="secao ativa" id="etapa-1">
+    <h2>Paleta de Cores</h2>
+    <p>Você escolheu o estilo <strong>Corporativo</strong>. Selecione uma variação de tom.</p>
+
+    <div class="grade">
+
+      <!-- Corporativo Clássico -->
+      <div class="cartao selecionado" onclick="selecionar(this, 'cores', 'Corporativo Clássico')">
+        <div class="cartao-cabecalho">
+          <h3>Corporativo Clássico</h3>
+          <p>Azul navy profundo com fundo frio.</p>
+          <span class="badge-selecionado">✓ Selecionado</span>
+        </div>
+        <div class="cartao-corpo">
+          <div class="faixa-cores">
+            <div style="background:#1a2a4a"></div>
+            <div style="background:#1a4fa0"></div>
+            <div style="background:#c0c8d8"></div>
+            <div style="background:#f4f6f9"></div>
+            <div style="background:#ffffff"></div>
+          </div>
+          <div class="preview-mini prev-corp">
+            <input type="number" placeholder="Número 1">
+            <input type="number" placeholder="Número 2">
+            <button>Somar</button>
+            <div class="res">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corporativo Slate -->
+      <div class="cartao" onclick="selecionar(this, 'cores', 'Corporativo Slate')">
+        <div class="cartao-cabecalho">
+          <h3>Corporativo Slate</h3>
+          <p>Tom acinzentado, mais sutil e moderno.</p>
+          <span class="badge-selecionado">✓ Selecionado</span>
+        </div>
+        <div class="cartao-corpo">
+          <div class="faixa-cores">
+            <div style="background:#1e293b"></div>
+            <div style="background:#334155"></div>
+            <div style="background:#94a3b8"></div>
+            <div style="background:#f1f5f9"></div>
+            <div style="background:#ffffff"></div>
+          </div>
+          <div class="preview-mini">
+            <input type="number" placeholder="Número 1" style="background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;">
+            <input type="number" placeholder="Número 2" style="background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;">
+            <button style="background:#334155;color:#fff;border:none;border-radius:8px;">Somar</button>
+            <div class="res" style="background:#f1f5f9;color:#1e293b;border-radius:8px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corporativo Índigo -->
+      <div class="cartao" onclick="selecionar(this, 'cores', 'Corporativo Índigo')">
+        <div class="cartao-cabecalho">
+          <h3>Corporativo Índigo</h3>
+          <p>Azul índigo com toque mais vibrante.</p>
+          <span class="badge-selecionado">✓ Selecionado</span>
+        </div>
+        <div class="cartao-corpo">
+          <div class="faixa-cores">
+            <div style="background:#1e1b4b"></div>
+            <div style="background:#4338ca"></div>
+            <div style="background:#a5b4fc"></div>
+            <div style="background:#eef2ff"></div>
+            <div style="background:#ffffff"></div>
+          </div>
+          <div class="preview-mini">
+            <input type="number" placeholder="Número 1" style="background:#fff;color:#1e1b4b;border:1px solid #a5b4fc;border-radius:8px;">
+            <input type="number" placeholder="Número 2" style="background:#fff;color:#1e1b4b;border:1px solid #a5b4fc;border-radius:8px;">
+            <button style="background:#4338ca;color:#fff;border:none;border-radius:8px;">Somar</button>
+            <div class="res" style="background:#eef2ff;color:#1e1b4b;border-radius:8px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corporativo Teal -->
+      <div class="cartao" onclick="selecionar(this, 'cores', 'Corporativo Teal')">
+        <div class="cartao-cabecalho">
+          <h3>Corporativo Teal</h3>
+          <p>Verde-azulado, transmite inovação.</p>
+          <span class="badge-selecionado">✓ Selecionado</span>
+        </div>
+        <div class="cartao-corpo">
+          <div class="faixa-cores">
+            <div style="background:#134e4a"></div>
+            <div style="background:#0f766e"></div>
+            <div style="background:#99f6e4"></div>
+            <div style="background:#f0fdfa"></div>
+            <div style="background:#ffffff"></div>
+          </div>
+          <div class="preview-mini">
+            <input type="number" placeholder="Número 1" style="background:#fff;color:#134e4a;border:1px solid #99f6e4;border-radius:8px;">
+            <input type="number" placeholder="Número 2" style="background:#fff;color:#134e4a;border:1px solid #99f6e4;border-radius:8px;">
+            <button style="background:#0f766e;color:#fff;border:none;border-radius:8px;">Somar</button>
+            <div class="res" style="background:#f0fdfa;color:#134e4a;border-radius:8px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rodape-etapa">
+      <button class="btn-nav primario" onclick="irPara(2)">Próximo: Tipografia →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 2 — TIPOGRAFIA
+  ══════════════════════════════════════ -->
+  <div class="secao" id="etapa-2">
+    <h2>Tipografia</h2>
+    <p>Escolha a fonte principal do programa.</p>
+
+    <div class="grade">
+
+      <div class="cartao" onclick="selecionar(this, 'fonte', 'Inter')">
+        <div class="cartao-cabecalho"><h3>Inter</h3><p>Moderna, legível, muito usada em apps.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="amostra-fonte inter">
+            <div class="titulo-fonte">Calculadora</div>
+            <div class="subtitulo-fonte">Digite dois números</div>
+            <div class="corpo-fonte">Interface limpa e funcional para somar valores.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'fonte', 'Roboto')">
+        <div class="cartao-cabecalho"><h3>Roboto</h3><p>Clássica do Google, neutra e confiável.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="amostra-fonte roboto">
+            <div class="titulo-fonte">Calculadora</div>
+            <div class="subtitulo-fonte">Digite dois números</div>
+            <div class="corpo-fonte">Interface limpa e funcional para somar valores.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'fonte', 'Merriweather')">
+        <div class="cartao-cabecalho"><h3>Merriweather</h3><p>Serifada, formal e elegante.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="amostra-fonte merri">
+            <div class="titulo-fonte">Calculadora</div>
+            <div class="subtitulo-fonte">Digite dois números</div>
+            <div class="corpo-fonte">Interface limpa e funcional para somar valores.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'fonte', 'Poppins')">
+        <div class="cartao-cabecalho"><h3>Poppins</h3><p>Geométrica, amigável e atual.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="amostra-fonte poppins">
+            <div class="titulo-fonte">Calculadora</div>
+            <div class="subtitulo-fonte">Digite dois números</div>
+            <div class="corpo-fonte">Interface limpa e funcional para somar valores.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rodape-etapa">
+      <button class="btn-nav secundario" onclick="irPara(1)">← Voltar</button>
+      <button class="btn-nav primario" onclick="irPara(3)">Próximo: Botões →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 3 — BOTÕES
+  ══════════════════════════════════════ -->
+  <div class="secao" id="etapa-3">
+    <h2>Estilo dos Botões</h2>
+    <p>Escolha a aparência do botão "Somar".</p>
+
+    <div class="grade grade-4">
+
+      <div class="cartao" onclick="selecionar(this, 'botao', 'Cheio')">
+        <div class="cartao-cabecalho"><h3>Cheio</h3><p>Sólido e direto.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-botoes">
+            <button class="btn-cheio">Somar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'botao', 'Contorno')">
+        <div class="cartao-cabecalho"><h3>Contorno</h3><p>Leve e elegante.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-botoes">
+            <button class="btn-contorno">Somar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'botao', 'Suave')">
+        <div class="cartao-cabecalho"><h3>Suave</h3><p>Discreto e moderno.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-botoes">
+            <button class="btn-suave">Somar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'botao', 'Pílula')">
+        <div class="cartao-cabecalho"><h3>Pílula</h3><p>Arredondado e amigável.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-botoes">
+            <button class="btn-pilula-cheio">Somar</button>
+            <button class="btn-pilula-contorno">Somar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rodape-etapa">
+      <button class="btn-nav secundario" onclick="irPara(2)">← Voltar</button>
+      <button class="btn-nav primario" onclick="irPara(4)">Próximo: Inputs →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 4 — INPUTS
+  ══════════════════════════════════════ -->
+  <div class="secao" id="etapa-4">
+    <h2>Estilo dos Campos de Entrada</h2>
+    <p>Escolha como os campos de número vão aparecer.</p>
+
+    <div class="grade grade-4">
+
+      <div class="cartao" onclick="selecionar(this, 'input', 'Padrão')">
+        <div class="cartao-cabecalho"><h3>Padrão</h3><p>Borda visível e clara.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-inputs">
+            <input class="inp-padrao" type="number" placeholder="Número 1">
+            <input class="inp-padrao" type="number" placeholder="Número 2">
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'input', 'Flutuante')">
+        <div class="cartao-cabecalho"><h3>Flutuante</h3><p>Sublinhado minimalista.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-inputs">
+            <input class="inp-flutuante" type="number" placeholder="Número 1">
+            <input class="inp-flutuante" type="number" placeholder="Número 2">
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'input', 'Preenchido')">
+        <div class="cartao-cabecalho"><h3>Preenchido</h3><p>Fundo colorido, sem borda.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-inputs">
+            <input class="inp-preenchido" type="number" placeholder="Número 1">
+            <input class="inp-preenchido" type="number" placeholder="Número 2">
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'input', 'Sombra')">
+        <div class="cartao-cabecalho"><h3>Sombra</h3><p>Elevado com sombra suave.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="grupo-inputs">
+            <input class="inp-sombra" type="number" placeholder="Número 1">
+            <input class="inp-sombra" type="number" placeholder="Número 2">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rodape-etapa">
+      <button class="btn-nav secundario" onclick="irPara(3)">← Voltar</button>
+      <button class="btn-nav primario" onclick="irPara(5)">Próximo: Cantos →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 5 — CANTOS
+  ══════════════════════════════════════ -->
+  <div class="secao" id="etapa-5">
+    <h2>Arredondamento dos Cantos</h2>
+    <p>Define o quanto os elementos são arredondados.</p>
+
+    <div class="grade grade-4">
+
+      <div class="cartao" onclick="selecionar(this, 'cantos', 'Reto (0px)')">
+        <div class="cartao-cabecalho"><h3>Reto</h3><p>0px — Quadrado e formal.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="prev-canto">
+            <input class="canto-0" type="number" placeholder="Número 1" style="background:#fff;color:#1a2a4a;border:2px solid #c0c8d8;">
+            <button class="canto-0">Somar</button>
+            <div class="res canto-0" style="background:#e8ecf4;color:#1a2a4a;padding:10px;text-align:center;font-size:13px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'cantos', 'Suave (4px)')">
+        <div class="cartao-cabecalho"><h3>Suave</h3><p>4px — Levemente arredondado.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="prev-canto">
+            <input class="canto-4" type="number" placeholder="Número 1" style="background:#fff;color:#1a2a4a;border:2px solid #c0c8d8;">
+            <button class="canto-4">Somar</button>
+            <div class="res canto-4" style="background:#e8ecf4;color:#1a2a4a;padding:10px;text-align:center;font-size:13px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'cantos', 'Médio (8px)')">
+        <div class="cartao-cabecalho"><h3>Médio</h3><p>8px — Equilíbrio ideal.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="prev-canto">
+            <input class="canto-8" type="number" placeholder="Número 1" style="background:#fff;color:#1a2a4a;border:2px solid #c0c8d8;">
+            <button class="canto-8">Somar</button>
+            <div class="res canto-8" style="background:#e8ecf4;color:#1a2a4a;padding:10px;text-align:center;font-size:13px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cartao" onclick="selecionar(this, 'cantos', 'Amplo (16px)')">
+        <div class="cartao-cabecalho"><h3>Amplo</h3><p>16px — Suave e moderno.</p><span class="badge-selecionado">✓ Selecionado</span></div>
+        <div class="cartao-corpo">
+          <div class="prev-canto">
+            <input class="canto-16" type="number" placeholder="Número 1" style="background:#fff;color:#1a2a4a;border:2px solid #c0c8d8;">
+            <button class="canto-16">Somar</button>
+            <div class="res canto-16" style="background:#e8ecf4;color:#1a2a4a;padding:10px;text-align:center;font-size:13px;">Resultado: 42</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rodape-etapa">
+      <button class="btn-nav secundario" onclick="irPara(4)">← Voltar</button>
+      <button class="btn-nav primario" onclick="irPara(6)">Ver Resumo →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ETAPA 6 — RESUMO
+  ══════════════════════════════════════ -->
+  <div class="secao" id="etapa-6">
+    <h2>Resumo do Design System</h2>
+    <p>Suas escolhas até agora. Volte em qualquer etapa para ajustar.</p>
+
+    <div class="grade">
+      <div class="resumo">
+        <h3>Escolhas Selecionadas</h3>
+        <div class="resumo-linha"><span>Paleta de Cores</span><span id="res-cores">—</span></div>
+        <div class="resumo-linha"><span>Tipografia</span><span id="res-fonte">—</span></div>
+        <div class="resumo-linha"><span>Estilo do Botão</span><span id="res-botao">—</span></div>
+        <div class="resumo-linha"><span>Estilo do Input</span><span id="res-input">—</span></div>
+        <div class="resumo-linha"><span>Arredondamento</span><span id="res-cantos">—</span></div>
+      </div>
+
+      <div>
+        <div class="preview-final" id="preview-final">
+          <h4>Preview Final</h4>
+          <div id="prev-final-corpo" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="number" placeholder="Número 1" id="pf-input1">
+            <input type="number" placeholder="Número 2" id="pf-input2">
+            <button id="pf-btn">Somar</button>
+            <div id="pf-res" style="text-align:center;padding:10px;">Resultado: 42</div>
+          </div>
+        </div>
+        <div class="rodape-etapa" style="margin-top:20px;">
+          <button class="btn-nav secundario" onclick="irPara(5)">← Voltar</button>
+          <button class="btn-nav primario" onclick="alert('Ótimo! Agora me diga suas escolhas e eu construirei o programa.')">✓ Confirmar e Construir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const escolhas = { cores: 'Corporativo Clássico', fonte: null, botao: null, input: null, cantos: null };
+
+    function irPara(num) {
+      document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+      document.getElementById('etapa-' + num).classList.add('ativa');
+
+      document.querySelectorAll('.etapa-btn').forEach((btn, i) => {
+        btn.classList.remove('ativa', 'concluida');
+        if (i + 1 === num) btn.classList.add('ativa');
+        else if (i + 1 < num) btn.classList.add('concluida');
+      });
+
+      if (num === 6) atualizarResumo();
+    }
+
+    function selecionar(cartao, tipo, valor) {
+      const grade = cartao.closest('.grade');
+      grade.querySelectorAll('.cartao').forEach(c => c.classList.remove('selecionado'));
+      cartao.classList.add('selecionado');
+      escolhas[tipo] = valor;
+    }
+
+    function atualizarResumo() {
+      document.getElementById('res-cores').textContent  = escolhas.cores  || '—';
+      document.getElementById('res-fonte').textContent  = escolhas.fonte  || '—';
+      document.getElementById('res-botao').textContent  = escolhas.botao  || '—';
+      document.getElementById('res-input').textContent  = escolhas.input  || '—';
+      document.getElementById('res-cantos').textContent = escolhas.cantos || '—';
+    }
+  </script>
+
+</body>
+</html>
